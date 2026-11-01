@@ -8,6 +8,14 @@ For convenience a build.bat is included, though if you follow the instructions i
 
 >gcc -o flag_demo.exe *.c C:\raylib\raylib\src\raylib.rc.data -s -static -Os -std=c99 -Wall -IC:\raylib\raylib\src -Iexternal -DPLATFORM_DESKTOP -lraylib -lopengl32 -lgdi32 -lwinmm
 
+## Version Note 
+
+Do note! This version is intended for use with a highly specific version of raygui which is included in the repo. Using the latest version of raygui likely will not work with this demo, some changes will be required. Particularly for raygui 5.0:
+* TabBar no longer takes an array but rather a \n separated string
+* GuiMessageBox and GuiTextInputBox signatures have changed in a compile-breaking manner
+* Other untold API changes??
+My point is this repo stands as an example only of raygui at that particular moment in time, like all raylib-adjacent samples the API is always changing and so it is difficult to create an example that works indefinitely. This repo is not something I intend to maintain indefinitely so it was bound to break at some point. Using this _exact_ repo and this version of raygui should work and has been tested up to **raylib 6.0**
+
 ## Dependencies
 
 [raysan5/raylib](https://github.com/raysan5/raylib)
