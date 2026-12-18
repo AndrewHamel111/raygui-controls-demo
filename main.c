@@ -1,3 +1,4 @@
+// NOTE: intended for use with raygui 5.0
 #include "raylib.h"
 
 #define RAYGUI_IMPLEMENTATION
@@ -38,7 +39,8 @@ Vector2 mouse_cell;
 
 int list_view_scroll;
 int list_view_active;
-const char* list_views[] = {"Option 1", "Option 2", "Option 3?", "Option 4", "Option 5"};
+char* list_view_values[] = {"Option 1", "Option 2", "Option 3?", "Option 4", "Option 5"};
+const char* list_tabs = "Option 1\nOption 2\nOption 3?\nOption 4\nOption 5";
 int list_view_scroll2;
 int list_view_active2;
 int list_view_focus2;
@@ -55,6 +57,9 @@ Texture2D scroll_image;
 
 int main(void)
 {
+	// Uncomment this if the window is WAY too small! May effect text clarity, depending on the scaling value you've chosen in Windows!
+	//SetConfigFlags(FLAG_WINDOW_HIGHDPI);
+	
     InitWindow(screenWidth, screenWidth, "Raygui Overview");
     SetTargetFPS(60);
     
@@ -82,8 +87,9 @@ int main(void)
             if (DebugPanel())
                 GuiPanel(QLAY_NextSize(400, 200), "Panel");
             
+			int hScrollUnused;
             if (DebugTabBar())
-                GuiTabBar(QLAY_NextSize(200, 50), list_views, 5, &unused);
+                GuiTabBar(QLAY_NextSize(200, 50), list_tabs, &hScrollUnused, &unused);
             
             if (DebugScrollPanel())
             {
@@ -172,15 +178,16 @@ int main(void)
             if (DebugListView())
                 GuiListView(QLAY_NextSize(200, 90), "List View\nMany Options\nSo cool\nPizza Hut\nDominos\nNew Orleans\nLittle Caesars\nPizza Pizza\nGreco's\nNorth of Brooklyn Pizzeria", &list_view_scroll, &list_view_active);
             if (DebugListViewEx())
-                GuiListViewEx(QLAY_NextSize(200, 90), list_views, 5, &list_view_scroll2, &list_view_active2, &list_view_focus2);
+                GuiListViewEx(QLAY_NextSize(200, 90), list_view_values, 5, &list_view_scroll2, &list_view_active2, &list_view_focus2);
             
             if (DebugColorPicker())
                 GuiColorPicker(QLAY_NextSize(200, 200), "Color Picker", &background);
             
+			int btnActiveUnused;
             if (DebugMessageBox())
             {
                 DrawRectangle(0, 0, screenWidth, screenHeight, GetColor(0xffffffaa));
-                if (GuiMessageBox((Rectangle){screenWidth / 2 - 250, screenHeight /2 - 100, 500, 200}, "Message Box", "This is a GuiMessageBox!", "Ok\nGreat\nCool") >= 0)
+                if (GuiMessageBox((Rectangle){screenWidth / 2 - 250, screenHeight /2 - 100, 500, 200}, "Message Box", "This is a GuiMessageBox!", "Ok\nGreat\nCool", &btnActiveUnused) >= 0)
                 {
                     _MessageBox = false;
                 }
@@ -190,7 +197,8 @@ int main(void)
             {
                 DrawRectangle(0, 0, screenWidth, screenHeight, GetColor(0xffffffaa));
                 bool bUnused;
-                if (GuiTextInputBox((Rectangle){screenWidth / 2 - 250, screenHeight /2 - 100, 500, 200}, "Gui Text Input Box", "This is a GuiTextInputBox! Don't tell anyone ok?????", "Yes sir\nPerhaps", input_box_text, 20, &bUnused) >= 0)
+                if (GuiTextInputBox((Rectangle){screenWidth / 2 - 250, screenHeight /2 - 100, 500, 200}, 
+				"Gui Text Input Box", "This is a GuiTextInputBox! Don't tell anyone ok?????", input_box_text, 20, "Yes sir\nPerhaps", &btnActiveUnused, &bUnused) >= 0)
                 {
                     _TextInputBox = false;
                 }
